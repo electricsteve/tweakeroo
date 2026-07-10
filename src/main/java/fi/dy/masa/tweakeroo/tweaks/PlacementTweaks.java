@@ -1,7 +1,5 @@
 package fi.dy.masa.tweakeroo.tweaks;
 
-import java.util.Optional;
-import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
@@ -15,10 +13,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -28,6 +24,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.Optional;
+
+import javax.annotation.Nullable;
+
 import fi.dy.masa.malilib.gui.Message;
 import fi.dy.masa.malilib.util.EquipmentUtils;
 import fi.dy.masa.malilib.util.GuiUtils;
@@ -41,7 +42,11 @@ import fi.dy.masa.tweakeroo.config.FeatureToggle;
 import fi.dy.masa.tweakeroo.config.Hotkeys;
 import fi.dy.masa.tweakeroo.data.CachedTagManager;
 import fi.dy.masa.tweakeroo.mixin.block.IMixinBlockBehaviour;
-import fi.dy.masa.tweakeroo.util.*;
+import fi.dy.masa.tweakeroo.util.CameraUtils;
+import fi.dy.masa.tweakeroo.util.IMinecraftClientInvoker;
+import fi.dy.masa.tweakeroo.util.InventoryUtils;
+import fi.dy.masa.tweakeroo.util.MiscUtils;
+import fi.dy.masa.tweakeroo.util.PlacementRestrictionMode;
 
 public class PlacementTweaks
 {
@@ -329,20 +334,6 @@ public class PlacementTweaks
 
         ItemStack stackPre = player.getItemInHand(hand);
         BlockPos posIn = hitResult.getBlockPos();
-
-        if (Configs.Disable.DISABLE_AXE_STRIPPING.getBooleanValue() &&
-            stackPre.getItem() instanceof AxeItem &&
-            MiscUtils.isStrippableLog(world, posIn))
-        {
-            return InteractionResult.PASS;
-        }
-
-        if (Configs.Disable.DISABLE_SHOVEL_PATHING.getBooleanValue() &&
-            stackPre.getItem() instanceof ShovelItem &&
-            MiscUtils.isShovelPathConvertableBlock(world, posIn))
-        {
-            return InteractionResult.PASS;
-        }
 
         stackPre = stackPre.copy();
         boolean restricted = FeatureToggle.TWEAK_PLACEMENT_RESTRICTION.getBooleanValue() || FeatureToggle.TWEAK_PLACEMENT_GRID.getBooleanValue();

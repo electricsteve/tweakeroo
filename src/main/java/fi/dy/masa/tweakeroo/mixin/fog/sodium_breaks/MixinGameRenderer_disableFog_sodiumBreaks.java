@@ -6,7 +6,7 @@ import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import org.joml.Vector4f;
 
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -72,7 +72,7 @@ public abstract class MixinGameRenderer_disableFog_sodiumBreaks
 
     @WrapOperation(method = "renderLevel",
                    at = @At(value = "INVOKE",
-                            target = "Lnet/minecraft/client/renderer/fog/FogRenderer;getBuffer(Lnet/minecraft/client/renderer/fog/FogRenderer$FogMode;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;",
+                            target = "Lnet/minecraft/client/renderer/fog/FogRenderer;getBuffer(Lnet/minecraft/client/renderer/fog/FogRenderer$FogMode;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;",
                             ordinal = 0))
     private GpuBufferSlice tweakeroo_yeetWorldFog2(FogRenderer instance, FogRenderer.FogMode mode,
                                                   Operation<GpuBufferSlice> original)
